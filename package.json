@@ -16,7 +16,7 @@
     "@rollup/plugin-node-resolve": "^16.1.0",
     "@rollup/plugin-terser": "^1.1.0",
     "rollup-plugin-esbuild": "^6.2.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "rollup": "^4.70.2",
     "tslib": "^2.9.1",
     "tsx": "^4.23.15",
