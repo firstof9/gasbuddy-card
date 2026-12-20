@@ -85,7 +85,7 @@ autolabeler:
   - label: 'ci'
     title:
       - '/^ci(\(.+\))?:/i'
-      - '/^build(\(.+\))?:/i'
+      - '/^build(\((?!deps(-dev)?\)).+\))?:/i'
   - label: 'performance'
     title:
       - '/^perf(\(.+\))?:/i'
@@ -95,7 +95,7 @@ autolabeler:
       - '/^test(\(.+\))?:/i'
   - label: 'dependencies'
     title:
-      - '/^build\(deps\)(\(.+\))?:/i'
+      - '/^build\(deps(-dev)?\)(\(.+\))?:/i'
       - '/^deps(\(.+\))?:/i'
 
 version-resolver:
