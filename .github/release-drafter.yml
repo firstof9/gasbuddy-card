@@ -1,39 +1,66 @@
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
 version-template: '$MAJOR.$MINOR.$PATCH'
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR (#$CHANGE_NUMBER)'
 sort-direction: ascending
 
 categories:
   - title: '✨ Enhancements'
-    labels:
-      - 'enhancement'
+    semver-increment: 'minor'
+    when:
+      labels:
+        - 'enhancement'
   - title: '🚀 Features'
-    labels:
-      - 'feature'
-      - 'feat'
+    semver-increment: 'minor'
+    when:
+      labels:
+        - 'feature'
+        - 'feat'
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bug'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'fix'
+        - 'bug'
   - title: '⚡ Performance'
-    labels:
-      - 'performance'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'performance'
   - title: '📖 Documentation'
     collapse-after: 1
-    labels:
-      - 'docs'
-      - 'documentation'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'docs'
+        - 'documentation'
   - title: '🧰 Maintenance'
     collapse-after: 1
-    labels:
-      - 'chore'
-      - 'refactor'
-      - 'ci'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'chore'
+        - 'refactor'
+        - 'ci'
   - title: '📦 Dependencies'
     collapse-after: 1
-    labels:
-      - 'dependencies'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'dependencies'
+  - type: 'version-resolver'
+    semver-increment: 'major'
+    when:
+      labels:
+        - 'breaking-change'
+        - 'breaking change'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'style'
+        - 'build'
+        - 'test'
 
 # Auto-apply labels based on PR title (conventional commits) so the
 # categories above actually populate without anyone touching labels by
@@ -71,27 +98,6 @@ autolabeler:
       - '/^deps(\(.+\))?:/i'
 
 version-resolver:
-  major:
-    labels:
-      - 'breaking-change'
-      - 'breaking change'
-  minor:
-    labels:
-      - 'feature'
-      - 'enhancement'
-  patch:
-    labels:
-      - 'bug'
-      - 'fix'
-      - 'performance'
-      - 'refactor'
-      - 'style'
-      - 'build'
-      - 'chore'
-      - 'documentation'
-      - 'ci'
-      - 'test'
-      - 'dependencies'
   default: patch
 
 template: |
