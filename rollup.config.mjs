@@ -1,4 +1,4 @@
-import esbuild from 'rollup-plugin-esbuild';
+import swc from '@rollup/plugin-swc';
 import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 
@@ -12,10 +12,29 @@ export default {
     sourcemap: dev,
   },
   plugins: [
+    {
+      name: 'resolve-ts-from-js',
+      resolveId(source, importer) {
+        if (!importer || !source.startsWith('.') || !source.endsWith('.js')) return null;
+        return this.resolve(source.slice(0, -3) + '.ts', importer, { skipSelf: true });
+      },
+    },
     resolve(),
-    esbuild({
-      tsconfig: './tsconfig.json',
-      target: 'es2022',
+    swc({
+      swc: {
+        jsc: {
+          parser: {
+            syntax: 'typescript',
+            decorators: true,
+          },
+          transform: {
+            legacyDecorator: true,
+            decoratorMetadata: false,
+            useDefineForClassFields: false,
+          },
+          target: 'es2022',
+        },
+      },
     }),
     !dev && terser({ format: { comments: false } }),
     {
