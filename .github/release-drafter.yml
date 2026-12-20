@@ -1,7 +1,8 @@
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
 version-template: '$MAJOR.$MINOR.$PATCH'
-change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR (#$CHANGE_NUMBER)'
+change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR'
+pr-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR (#$PR_NUMBER)'
 sort-direction: ascending
 
 categories:
@@ -84,7 +85,7 @@ autolabeler:
   - label: 'ci'
     title:
       - '/^ci(\(.+\))?:/i'
-      - '/^build(\(.+\))?:/i'
+      - '/^build(\((?!deps(-dev)?\)).+\))?:/i'
   - label: 'performance'
     title:
       - '/^perf(\(.+\))?:/i'
@@ -94,7 +95,7 @@ autolabeler:
       - '/^test(\(.+\))?:/i'
   - label: 'dependencies'
     title:
-      - '/^build\(deps\)(\(.+\))?:/i'
+      - '/^build\(deps(-dev)?\)(\(.+\))?:/i'
       - '/^deps(\(.+\))?:/i'
 
 version-resolver:
